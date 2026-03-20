@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velorin Group - Objection Rebuttal Worksheet</title>
+    <style>
+        :root {
+            --color-primary: #2180A5;
+            --color-primary-hover: #1A7490;
+            --color-success: #2180A5;
+            --color-error: #E05555;
+            --color-warning: #E68161;
+            --color-bg: #F5F5F1;
+            --color-surface: #FFFFFF;
+            --color-text: #1F2121;
+            --color-text-secondary: #626C7C;
+            --color-border: #D5D5D0;
+            --color-accent-light: rgba(33, 128, 165, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--color-text);
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+        }
+
+        .progress-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .progress-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+
+        .progress-dot:hover {
+            transform: scale(1.1);
+        }
+
+        .progress-dot.completed {
+            background: var(--color-success);
+            color: white;
+        }
+
+        .progress-dot.current {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-text);
+            box-shadow: 0 0 0 3px var(--color-accent-light);
+        }
+
+        .objections-grid {
+            display: grid;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .objection-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .objection-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-color: var(--color-primary);
+        }
+
+        .objection-card.expanded {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            padding: 16px;
+            background: var(--color-accent-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .card-header:hover {
+            background: rgba(33, 128, 165, 0.12);
+        }
+
+        .card-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: var(--color-primary);
+            color: white;
+            border-radius: 50%;
+            font-weight: 600;
+            font-size: 13px;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--color-text);
+            flex: 1;
+        }
+
+        .card-toggle {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text-secondary);
+            transition: transform 0.2s ease;
+            font-size: 18px;
+        }
+
+        .objection-card.expanded .card-toggle {
+            transform: rotate(180deg);
+        }
+
+        .card-content {
+            display: none;
+            padding: 20px;
+        }
+
+        .objection-card.expanded .card-content {
+            display: block;
+        }
+
+        .content-section {
+            margin-bottom: 20px;
+        }
+
+        .content-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-label {
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--color-primary);
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .section-content {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--color-text);
+            background: rgba(245, 245, 241, 0.6);
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 3px solid var(--color-primary);
+        }
+
+        .section-content.wrong {
+            border-left-color: var(--color-error);
+            background: rgba(224, 85, 85, 0.05);
+        }
+
+        .section-content.right {
+            border-left-color: var(--color-success);
+            background: rgba(33, 128, 165, 0.05);
+        }
+
+        .section-content.principle {
+            border-left-color: var(--color-warning);
+            background: rgba(230, 129, 97, 0.05);
+        }
+
+        .quote {
+            font-style: italic;
+            color: var(--color-text-secondary);
+            margin: 8px 0;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        button {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary-hover);
+        }
+
+        .btn-secondary {
+            background: var(--color-border);
+            color: var(--color-text);
+        }
+
+        .btn-secondary:hover {
+            background: #C8C8C3;
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--color-border);
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .checkbox:hover {
+            border-color: var(--color-primary);
+        }
+
+        .checkbox.checked {
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+            color: white;
+        }
+
+        .summary {
+            background: var(--color-surface);
+            border: 2px solid var(--color-primary);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .summary h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--color-primary);
+        }
+
+        .summary p {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+        }
+
+        .all-completed {
+            background: rgba(33, 128, 165, 0.1);
+            color: var(--color-primary);
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 22px;
+            }
+
+            .progress-bar {
+                gap: 6px;
+            }
+
+            .progress-dot {
+                width: 28px;
+                height: 28px;
+                font-size: 11px;
+            }
+
+            .card-title {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Velorin Group Sales Training</h1>
+            <p class="subtitle">Interactive Objection Rebuttal Worksheet — Master All 10 Rebuttals</p>
+        </header>
+
+        <div class="progress-bar" id="progressBar"></div>
+
+        <div class="objections-grid" id="objectionsGrid"></div>
+
+        <div class="summary">
+            <h3>Progress Summary</h3>
+            <p><span id="completedCount">0</span> of 10 objections completed</p>
+            <div id="completionMessage"></div>
+        </div>
+    </div>
+
+    <script>
+        const objections = [
+            {
+                number: 1,
+                title: "Not Interested",
+                whatTheyMean: "They haven't heard enough to be interested. This is a reflex — not a decision. They don't know what they're not interested in yet.",
+                wrongResponse: "REP: \"Oh okay, no problem! Thanks for your time—\" [Hangs up immediately]. Why: You accepted a reflex as a final answer. You gave up before the conversation even started.",
+                rightResponse: "REP: \"Totally fair — most people say that before they realize what we actually do.\" REP: \"Quick question — when someone calls your business and you miss it, what usually happens to that lead?\" PROSPECT: \"I mean... we probably lose them.\" REP: \"Yeah — that's exactly the problem Velorin Group fixes automatically. Is that something worth 30 more seconds?\"",
+                keyPrinciple: "Side-by-side — 'Not interested' is a reflex, not a decision. One question redirects the entire call."
+            },
+            {
+                number: 2,
+                title: "Price / Too Expensive",
+                whatTheyMean: "They're not evaluating price — they're uncertain about value. 'Too expensive' means 'I don't yet see what I get back.'",
+                wrongResponse: "REP: \"I understand — we do have some discounts available...\" REP: \"Or maybe we can work something out on the price...\" Why: Discounting immediately signals the product wasn't worth the price to begin with. You lose credibility and margin.",
+                rightResponse: "REP: \"Fair. Let me ask you something.\" REP: \"What's one job worth to your business?\" PROSPECT: \"Probably five hundred, maybe more.\" REP: \"So if Velorin Group recovers just one missed call a month that turned into a customer — the system paid for itself.\" REP: \"At $149 a month — that's less than one missed job.\" REP: \"The question isn't whether it's expensive. The question is whether you can afford to keep missing calls.\"",
+                keyPrinciple: "Explanation — reframe from expense to ROI using their own numbers."
+            },
+            {
+                number: 3,
+                title: "We Already Have a CRM",
+                whatTheyMean: "They think you're trying to replace something they've already paid for. This is a territorial reaction — not a logical one.",
+                wrongResponse: "REP: \"Oh okay, what CRM are you using?\" REP: \"Oh yeah, that's a good one. Well, ours is similar but...\" Why: Comparing yourself to their existing CRM positions you as a competitor — and you'll lose that battle.",
+                rightResponse: "PROSPECT: \"We already have a CRM.\" REP: \"Good — Velorin Group isn't replacing it.\" REP: \"Here's the question: does your current CRM text back missed callers automatically within 60 seconds?\" PROSPECT: \"No... I don't think so.\" REP: \"That's exactly the gap we fill. Velorin Group captures the leads your CRM never even sees — because they called and got no answer.\" REP: \"It works alongside what you already have.\"",
+                keyPrinciple: "Roleplay — Velorin Group is not a CRM replacement. It captures the leads that happen before the CRM ever gets involved."
+            },
+            {
+                number: 4,
+                title: "I Need to Think About It",
+                whatTheyMean: "This is almost never about thinking. It's a polite way to stall. Something specific is holding them back — and they haven't said what it is.",
+                wrongResponse: "REP: \"Of course, take all the time you need!\" REP: \"I'll send you some info and follow up next week.\" Why: You just handed them a permanent exit. 'Send me info' with no follow-up booked = dead lead.",
+                rightResponse: "PROSPECT: \"I need to think about it.\" REP: \"Totally fair. Can I ask — what specifically would you want to think through?\" REP: \"Is it more about whether the ROI makes sense — or whether your team would actually use it?\" PROSPECT: \"Honestly, I'm just not sure we'd use it.\" REP: \"I hear that — and here's the thing: Velorin Group runs automatically whether your team logs in or not. It doesn't require behavior change. It works in the background.\" REP: \"Does that change anything for you?\"",
+                keyPrinciple: "Side-by-side — 'I need to think about it' is a door, not a wall. Force a specific answer. Two options: ROI or adoption. Both are addressable."
+            },
+            {
+                number: 5,
+                title: "We're Too Busy Right Now",
+                whatTheyMean: "They think adopting a new system requires time and effort. They're picturing training, setup, and change management. They don't know it's automated.",
+                wrongResponse: "REP: \"I understand, we're all busy! Maybe I can call back in a few weeks?\" Why: 'Call back later' without a specific date almost never results in a call back. You lost the moment.",
+                rightResponse: "PROSPECT: \"We're just too busy right now.\" REP: \"That's actually exactly when Velorin Group works best.\" REP: \"It runs automatically when you're busy, on jobs, or off the clock. You don't need to change anything about how you operate. You don't need to train your team. You just need to turn it on.\" REP: \"The busier you are, the more calls you're probably missing. That's the exact problem it solves.\" REP: \"What's your schedule look like Thursday for a quick setup call?\"",
+                keyPrinciple: "Explanation — busy is the symptom. Velorin Group is the cure. Automation requires no extra time. The close is booking the setup call."
+            },
+            {
+                number: 6,
+                title: "We'll Call You Back",
+                whatTheyMean: "This is a soft brush-off. They're trying to end the call without saying no. If you let them hang up without a booked callback, you will never hear from them again.",
+                wrongResponse: "REP: \"Sounds great! I'll look forward to hearing from you.\" [Hangs up. Never hears from them again.] Why: You transferred the responsibility to them. They will not call back. This is a guaranteed dead lead.",
+                rightResponse: "PROSPECT: \"We'll call you back.\" REP: \"I appreciate that — and I want to make sure we don't lose the thread.\" REP: \"What if I put something on the calendar now so we have a specific time locked in?\" REP: \"I've got Thursday at 2pm or Friday at 10am — which works better for you?\" PROSPECT: \"Thursday is fine.\" REP: \"Perfect — I'll send a confirmation right now. And I'll bring the numbers we talked about so we can make a quick decision.\"",
+                keyPrinciple: "Roleplay — 'We'll call you back' means you need to book it before you hang up. Give two specific options. Never leave without a time on the calendar."
+            },
+            {
+                number: 7,
+                title: "I'm Not the Decision Maker",
+                whatTheyMean: "Sometimes true, sometimes a deflection. Either way — your next move is to get to the DM without making the gatekeeper feel bypassed.",
+                wrongResponse: "REP: \"Oh okay! Can I speak to whoever is in charge?\" Why: You just made the gatekeeper feel dismissed. They will not pass you through. They'll block you.",
+                rightResponse: "PROSPECT: \"I'm not really the decision maker on this.\" REP: \"Totally understand — and actually, that's helpful to know.\" REP: \"Can I ask — when something like this comes across your desk, what does the process look like for it to move forward?\" PROSPECT: \"I'd probably run it by my manager first.\" REP: \"That makes sense. Here's what I'd suggest — I can put together a quick one-pager with the numbers that makes it easy for you to present it. And if it makes sense, we could get all three of us on a 15-minute call.\" REP: \"Would that work?\"",
+                keyPrinciple: "Explanation — make the gatekeeper your ally, not your obstacle. Help them look good presenting it to their manager."
+            },
+            {
+                number: 8,
+                title: "We Tried This Before",
+                whatTheyMean: "A past bad experience is making them skeptical. They're not objecting to Velorin Group — they're protecting themselves from disappointment.",
+                wrongResponse: "REP: \"Oh really? What did you use?\" REP: \"Well, we're totally different from that...\" Why: Jumping to 'we're different' without acknowledging their experience sounds defensive and dismissive.",
+                rightResponse: "PROSPECT: \"We tried something like this before and it didn't work.\" REP: \"That's actually really useful to know — what happened with it?\" PROSPECT: \"We set it up and nobody used it. It just sat there.\" REP: \"That's one of the most common things we hear — and it's exactly why Velorin Group is designed differently.\" REP: \"It doesn't require your team to log in or change their behavior. Every call is captured automatically. Every missed call texts back automatically. It works whether your team uses it or not.\" REP: \"The system you had before needed your team to run it. Velorin Group runs itself.\"",
+                keyPrinciple: "Roleplay — acknowledge the experience, ask what went wrong, then show exactly how Velorin Group is structurally different."
+            },
+            {
+                number: 9,
+                title: "I Don't Believe the ROI",
+                whatTheyMean: "They're skeptical of the numbers. Either they've heard inflated claims before, or they haven't done the math themselves yet.",
+                wrongResponse: "REP: \"I totally understand the skepticism — lots of our clients felt that way too!\" REP: \"But trust me, the results speak for themselves...\" Why: 'Trust me' and 'social proof' without numbers does nothing for a skeptic. They need math, not testimonials.",
+                rightResponse: "PROSPECT: \"I'm not sure I believe those ROI numbers.\" REP: \"Fair — let's not use my numbers. Let's use yours.\" REP: \"How many calls do you think your business misses in a week?\" PROSPECT: \"Maybe four or five.\" REP: \"And what's the average value of a new customer for you?\" PROSPECT: \"Probably three, four hundred dollars.\" REP: \"So if Velorin Group recovers just one of those five calls per week — that's one new customer a week. Four per month. At $400 each — that's $1,600 a month in recovered revenue.\" REP: \"Velorin Group costs $149. That's over ten times your investment on one recovered call per week.\" REP: \"Does that math make sense to you?\"",
+                keyPrinciple: "Side-by-side — skeptics don't believe your numbers. Use their numbers. Build the ROI calculation live using their own estimates."
+            },
+            {
+                number: 10,
+                title: "Send Me an Email Instead",
+                whatTheyMean: "Email is where deals go to die. They're politely ending the call without saying no. If you send the email and wait, you will not hear back.",
+                wrongResponse: "REP: \"Of course! I'll send that right over. What's the best email?\" [Sends email. Waits. Never hears back.] Why: Email gives them a way out with zero commitment to respond. It's a soft rejection.",
+                rightResponse: "PROSPECT: \"Can you just send me an email?\" REP: \"Absolutely — I'll send it right now while we're on the call.\" REP: \"Before I do — can I ask one quick question?\" REP: \"When someone calls your business and you miss it — what usually happens to that lead?\" PROSPECT: [gives answer] REP: \"That's exactly what the email covers. I'm sending it now — it's short, three bullet points. And there's a link to a three-minute video that shows it better than I can explain.\" REP: \"When's a good time tomorrow for a quick five-minute follow-up?\"",
+                keyPrinciple: "Explanation — send the email immediately while on the call, sneak in the pain question, and book the follow-up before you hang up."
+            }
+        ];
+
+        let completed = new Set();
+
+        function initializeApp() {
+            renderProgressBar();
+            renderObjections();
+            updateSummary();
+        }
+
+        function renderProgressBar() {
+            const progressBar = document.getElementById('progressBar');
+            progressBar.innerHTML = '';
+            
+            objections.forEach((obj, index) => {
+                const dot = document.createElement('div');
+                dot.className = 'progress-dot';
+                dot.textContent = obj.number;
+                
+                if (completed.has(obj.number)) {
+                    dot.classList.add('completed');
+                }
+                
+                dot.addEventListener('click', () => {
+                    scrollToCard(obj.number);
+                    expandCard(obj.number);
+                });
+                
+                progressBar.appendChild(dot);
+            });
+        }
+
+        function renderObjections() {
+            const grid = document.getElementById('objectionsGrid');
+            grid.innerHTML = '';
+            
+            objections.forEach(obj => {
+                const card = document.createElement('div');
+                card.className = 'objection-card';
+                card.id = `card-${obj.number}`;
+                
+                card.innerHTML = `
+                    <div class="card-header" onclick="toggleCard(${obj.number})">
+                        <div style="display: flex; align-items: center;">
+                            <div class="card-number">${obj.number}</div>
+                            <div class="card-title">${obj.title}</div>
+                        </div>
+                        <div class="card-toggle">▼</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="content-section">
+                            <div class="section-label">What They Really Mean</div>
+                            <div class="section-content">${obj.whatTheyMean}</div>
+                        </div>
+                        <div class="content-section">
+                            <div class="section-label">❌ Wrong Response</div>
+                            <div class="section-content wrong">${obj.wrongResponse}</div>
+                        </div>
+                        <div class="content-section">
+                            <div class="section-label">✓ Right Response</div>
+                            <div class="section-content right">${obj.rightResponse}</div>
+                        </div>
+                        <div class="content-section">
+                            <div class="section-label">Key Principle</div>
+                            <div class="section-content principle">${obj.keyPrinciple}</div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn-primary" onclick="markAsCompleted(${obj.number})">✓ Mark as Mastered</button>
+                            <button class="btn-secondary" onclick="toggleCard(${obj.number})">Close</button>
+                        </div>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        function toggleCard(number) {
+            const card = document.getElementById(`card-${number}`);
+            card.classList.toggle('expanded');
+        }
+
+        function expandCard(number) {
+            const card = document.getElementById(`card-${number}`);
+            card.classList.add('expanded');
+        }
+
+        function scrollToCard(number) {
+            const card = document.getElementById(`card-${number}`);
+            card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function markAsCompleted(number) {
+            completed.add(number);
+            renderProgressBar();
+            updateSummary();
+            
+            const card = document.getElementById(`card-${number}`);
+            card.style.backgroundColor = 'rgba(33, 128, 165, 0.05)';
+        }
+
+        function updateSummary() {
+            const count = completed.size;
+            const progressBar = document.getElementById('progressBar');
+            
+            if (progressBar) {
+                const dots = progressBar.querySelectorAll('.progress-dot');
+                dots.forEach((dot, index) => {
+                    if (completed.has(index + 1)) {
+                        dot.classList.add('completed');
+                    } else {
+                        dot.classList.remove('completed');
+                    }
+                });
+            }
+            
+            document.getElementById('completedCount').textContent = count;
+            
+            const message = document.getElementById('completionMessage');
+            if (count === 10) {
+                message.innerHTML = '<div class="all-completed">🎉 All 10 Objections Mastered! You\'re Ready for the Sales Floor.</div>';
+            } else if (count >= 7) {
+                message.innerHTML = `<p style="color: #2180A5; font-weight: 500;">Almost there! ${10 - count} ${10 - count === 1 ? 'objection' : 'objections'} to go.</p>`;
+            } else if (count > 0) {
+                message.innerHTML = `<p style="color: #626C7C;">Keep going! ${10 - count} ${10 - count === 1 ? 'objection' : 'objections'} remaining.</p>`;
+            } else {
+                message.innerHTML = '<p style="color: #626C7C;">Click on any objection to get started.</p>';
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', initializeApp);
+    </script>
+</body>
+</html>
